@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="InsettoScan">
+    <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json,{"name":"InsettoScan","short_name":"InsettoScan","start_url":".","display":"standalone","background_color":"#faf9f5","theme_color":"#2d553f"}'>
     <title>InsettoScan - Riconoscimento insetti da foto</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -179,6 +180,9 @@
             <div id="ios-install-hint" class="hidden mt-3 text-[11px] text-bosco-100 bg-white/10 rounded-xl px-3 py-2 leading-relaxed">
                 Su iPhone/iPad: tocca l'icona <strong>Condividi</strong> in Safari e poi <strong>Aggiungi alla schermata Home</strong>.
             </div>
+            <div id="android-manual-hint" class="hidden mt-3 text-[11px] text-bosco-100 bg-white/10 rounded-xl px-3 py-2 leading-relaxed">
+                Tocca il menu <strong>⋮</strong> in alto a destra nel browser e scegli <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong>.
+            </div>
         </div>
 
         <!-- Vista Scanner / Caricamento -->
@@ -188,24 +192,24 @@
             <div id="api-key-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-3 animate-fade-in-up">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-start gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm font-bold text-amber-900">Gemini API Key necessaria</p>
-                            <p class="text-xs text-amber-800 leading-snug mt-0.5">Senza chiave API l'app non può riconoscere gli insetti dalle foto.</p>
+                            <p class="text-xs sm:text-sm font-bold text-amber-900">Gemini API Key necessaria</p>
+                            <p class="text-[11px] sm:text-xs text-amber-800 leading-snug">Senza una chiave API l'app non può analizzare le foto.</p>
                         </div>
                     </div>
                     <button type="button" id="banner-open-settings-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors">
                         Inserisci Key
                     </button>
                 </div>
-                <ol class="text-xs text-amber-900 bg-white/70 border border-amber-200/80 rounded-xl p-3 space-y-1.5 list-decimal list-inside">
-                    <li>Apri <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="font-bold underline text-amber-800 hover:text-amber-950">Google AI Studio</a> e accedi con Google.</li>
-                    <li>Clicca su <strong>Create API key</strong> e copia la chiave (inizia con <code class="font-mono bg-amber-100 px-1 rounded">AIza...</code>).</li>
-                    <li>Tocca <strong>Inserisci Key</strong> qui sopra, incollala e premi <strong>Salva</strong>.</li>
+                <ol class="text-[11px] sm:text-xs text-amber-900 space-y-1 pl-4 list-decimal leading-relaxed bg-white/60 rounded-xl p-2.5 border border-amber-200/70">
+                    <li>Apri <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="font-bold underline text-amber-950 hover:text-bosco-700">Google AI Studio</a> e accedi con il tuo account Google.</li>
+                    <li>Tocca <strong>Create API key</strong> e copia la chiave generata.</li>
+                    <li>Premi <strong>Inserisci Key</strong> qui sopra, incollala e salva.</li>
                 </ol>
             </div>
 
@@ -554,7 +558,7 @@
                     </button>
                 </div>
                 <p class="text-[11px] text-salvia-500 leading-relaxed">
-                    La chiave viene salvata in <code class="font-mono text-bosco-700">localStorage</code> e usata direttamente dal browser per interrogare Gemini 3.5 Flash.
+                    La chiave viene salvata in <code class="font-mono text-bosco-700">localStorage</code> e usata direttamente dal browser per interrogare Gemini 3 Flash.
                 </p>
             </div>
 
@@ -647,7 +651,7 @@
         const btnInstallApp = document.getElementById('btn-install-app');
         const btnDismissInstall = document.getElementById('btn-dismiss-install');
         const iosInstallHint = document.getElementById('ios-install-hint');
-
+        const androidManualHint = document.getElementById('android-manual-hint');
         // Elementi Risultato
         const btnBackToScan = document.getElementById('btn-back-to-scan');
         const resultDateBadge = document.getElementById('result-date-badge');
@@ -742,7 +746,14 @@
             const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
             if (isIos) {
                 installActionRow.classList.add('hidden');
+                androidManualHint.classList.add('hidden');
                 iosInstallHint.classList.remove('hidden');
+                installBanner.classList.remove('hidden');
+            } else {
+                // Mostra subito le istruzioni manuali su Android/desktop se beforeinstallprompt non è ancora scattato
+                installActionRow.classList.add('hidden');
+                iosInstallHint.classList.add('hidden');
+                androidManualHint.classList.remove('hidden');
                 installBanner.classList.remove('hidden');
             }
         }
@@ -752,6 +763,7 @@
             if (isStandaloneMode() || isInstallDismissed()) return;
             deferredInstallPrompt = e;
             iosInstallHint.classList.add('hidden');
+            androidManualHint.classList.add('hidden');
             installActionRow.classList.remove('hidden');
             installBanner.classList.remove('hidden');
         });
