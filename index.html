@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="InsettoScan">
-    <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json,{"name":"InsettoScan","short_name":"InsettoScan","start_url":".","display":"standalone","background_color":"#faf9f5","theme_color":"#2d553f"}'>
+    <link rel="manifest" href="./manifest.json">
     <title>InsettoScan - Riconoscimento insetti da foto</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1356,6 +1356,13 @@
         });
 
         // Inizializzazione
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('Service Worker non registrato:', err);
+                });
+            });
+        }
         initInstallPrompt();
         updateApiKeyUI();
         updateHistoryBadge();
