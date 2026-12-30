@@ -223,7 +223,7 @@
                     </svg>
                 </div>
                 <p class="text-xs sm:text-sm text-bosco-800 leading-relaxed">
-                    Scatta una foto nitida o carica un'immagine dalla galleria. L'intelligenza artificiale identificherà l'insetto, le sue abitudini e se è sicuro per l'uomo.
+                    Scatta una foto nitida o carica un'immagine dalla galleria. L'intelligenza artificiale identificherà l'insetto, dove si trova maggiormente nel mondo, le sue abitudini e se è sicuro per l'uomo.
                 </p>
             </div>
 
@@ -290,6 +290,33 @@
                             Rimuovi
                         </button>
                     </div>
+                </div>
+            </div>
+
+            <!-- Posizione GPS (opzionale) -->
+            <div class="bg-white rounded-3xl border border-salvia-200 p-4 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="geo-icon-wrap" class="w-9 h-9 rounded-xl bg-salvia-100 text-bosco-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4.5 h-4.5 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold uppercase tracking-wider text-salvia-600">Posizione avvistamento</p>
+                        <p id="geo-status-text" class="text-xs text-bosco-800 truncate">Non impostata (opzionale)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btn-get-location" class="px-3 py-2 rounded-xl bg-salvia-100 hover:bg-salvia-200 text-bosco-800 text-xs font-bold transition-colors">
+                        Rileva GPS
+                    </button>
+                    <button type="button" id="btn-clear-location" class="hidden p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 transition-colors" aria-label="Rimuovi posizione" title="Rimuovi posizione">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -412,6 +439,39 @@
                         </div>
                     </div>
 
+                    <!-- Distribuzione geografica nel mondo -->
+                    <div class="rounded-2xl bg-bosco-50 border border-bosco-200/80 p-4 space-y-2">
+                        <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bosco-800">
+                            <svg class="w-4 h-4 text-bosco-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            Dove si trova maggiormente nel mondo
+                        </h3>
+                        <div id="res-zone-tags" class="flex flex-wrap gap-1.5"></div>
+                        <p id="res-distribuzione-mondo" class="text-sm text-bosco-900 leading-relaxed">--</p>
+                    </div>
+
+                    <!-- Posizione dell'avvistamento (se presente) -->
+                    <div id="res-location-row" class="hidden rounded-2xl bg-salvia-50 border border-salvia-200 p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-xl bg-bosco-700 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-bosco-600">Luogo del tuo avvistamento</p>
+                                <p id="res-location-label" class="text-xs sm:text-sm font-semibold text-bosco-900 truncate">--</p>
+                            </div>
+                        </div>
+                        <a id="res-location-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-salvia-100 border border-bosco-200 text-bosco-800 text-xs font-bold transition-colors">
+                            Mappa
+                        </a>
+                    </div>
+
                     <!-- Habitat Tipico -->
                     <div class="space-y-1.5">
                         <h3 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bosco-700">
@@ -419,7 +479,7 @@
                                 <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
                                 <circle cx="12" cy="10" r="3"/>
                             </svg>
-                            Habitat tipico e diffusione
+                            Habitat tipico
                         </h3>
                         <p id="res-habitat" class="text-sm text-bosco-900 leading-relaxed">--</p>
                     </div>
@@ -619,6 +679,7 @@
         let currentImageBase64 = null;
         let currentImageMime = 'image/jpeg';
         let currentThumbnailDataUrl = null;
+        let currentLocation = null; // { lat, lng, label }
         let confirmCallback = null;
         let deferredInstallPrompt = null;
 
@@ -645,6 +706,15 @@
         const errorTitle = document.getElementById('error-title');
         const errorMessage = document.getElementById('error-message');
 
+        // Elementi Geolocalizzazione
+        const geoIconWrap = document.getElementById('geo-icon-wrap');
+        const geoStatusText = document.getElementById('geo-status-text');
+        const btnGetLocation = document.getElementById('btn-get-location');
+        const btnClearLocation = document.getElementById('btn-clear-location');
+        const resLocationRow = document.getElementById('res-location-row');
+        const resLocationLabel = document.getElementById('res-location-label');
+        const resLocationLink = document.getElementById('res-location-link');
+
         // Elementi Installazione PWA
         const installBanner = document.getElementById('install-banner');
         const installActionRow = document.getElementById('install-action-row');
@@ -652,6 +722,7 @@
         const btnDismissInstall = document.getElementById('btn-dismiss-install');
         const iosInstallHint = document.getElementById('ios-install-hint');
         const androidManualHint = document.getElementById('android-manual-hint');
+
         // Elementi Risultato
         const btnBackToScan = document.getElementById('btn-back-to-scan');
         const resultDateBadge = document.getElementById('result-date-badge');
@@ -668,6 +739,8 @@
         const resSafetyDot = document.getElementById('res-safety-dot');
         const resSafetyLabel = document.getElementById('res-safety-label');
         const resSafetyBox = document.getElementById('res-safety-box');
+        const resZoneTags = document.getElementById('res-zone-tags');
+        const resDistribuzioneMondo = document.getElementById('res-distribuzione-mondo');
         const resHabitat = document.getElementById('res-habitat');
         const resAbitudini = document.getElementById('res-abitudini');
         const resDieta = document.getElementById('res-dieta');
@@ -726,6 +799,78 @@
         function hideError() {
             errorBox.classList.add('hidden');
         }
+
+        // --- Gestione Geolocalizzazione ---
+        function updateLocationUI() {
+            if (currentLocation) {
+                geoStatusText.textContent = currentLocation.label;
+                geoIconWrap.className = 'w-9 h-9 rounded-xl bg-bosco-700 text-white flex items-center justify-center shrink-0';
+                btnGetLocation.textContent = 'Aggiorna';
+                btnClearLocation.classList.remove('hidden');
+            } else {
+                geoStatusText.textContent = 'Non impostata (opzionale)';
+                geoIconWrap.className = 'w-9 h-9 rounded-xl bg-salvia-100 text-bosco-700 flex items-center justify-center shrink-0';
+                btnGetLocation.textContent = 'Rileva GPS';
+                btnClearLocation.classList.add('hidden');
+            }
+        }
+
+        function requestCurrentLocation() {
+            if (!('geolocation' in navigator)) {
+                showError('GPS non supportato', 'Il tuo browser non supporta la geolocalizzazione.');
+                return;
+            }
+            hideError();
+            btnGetLocation.disabled = true;
+            btnGetLocation.textContent = 'Rilevo...';
+            geoStatusText.textContent = 'Ricerca posizione GPS...';
+
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    const lat = Number(pos.coords.latitude.toFixed(5));
+                    const lng = Number(pos.coords.longitude.toFixed(5));
+                    let label = `${lat}, ${lng}`;
+
+                    try {
+                        const resp = await fetch(
+                            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=it`,
+                            { headers: { 'Accept': 'application/json' } }
+                        );
+                        if (resp.ok) {
+                            const data = await resp.json();
+                            const addr = data.address || {};
+                            const city = addr.city || addr.town || addr.village || addr.municipality || addr.county;
+                            const region = addr.state;
+                            if (city && region) label = `${city}, ${region}`;
+                            else if (city) label = city;
+                            else if (data.display_name) label = data.display_name.split(',').slice(0, 2).join(',').trim();
+                        }
+                    } catch {
+                        // fallback alle coordinate numeriche
+                    }
+
+                    currentLocation = { lat, lng, label };
+                    btnGetLocation.disabled = false;
+                    updateLocationUI();
+                },
+                (err) => {
+                    btnGetLocation.disabled = false;
+                    updateLocationUI();
+                    let msg = 'Impossibile ottenere la posizione attuale.';
+                    if (err.code === 1) msg = 'Permesso di geolocalizzazione negato. Abilitalo nelle impostazioni del browser.';
+                    else if (err.code === 2) msg = 'Segnale GPS non disponibile al momento.';
+                    else if (err.code === 3) msg = 'Tempo scaduto durante la ricerca del GPS.';
+                    showError('Posizione non rilevata', msg);
+                },
+                { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+            );
+        }
+
+        btnGetLocation.addEventListener('click', requestCurrentLocation);
+        btnClearLocation.addEventListener('click', () => {
+            currentLocation = null;
+            updateLocationUI();
+        });
 
         // --- Suggerimento Installazione App (PWA) ---
         function isStandaloneMode() {
@@ -1032,14 +1177,15 @@
             loadingCard.classList.remove('hidden');
 
             const notes = userNotes.value.trim();
+            const locHint = currentLocation ? ` Luogo dell'avvistamento: ${currentLocation.label}.` : '';
             const userPromptText = notes
-                ? `Identifica questo insetto (o artropode) nella foto. Dettagli aggiuntivi forniti dall'utente: "${notes}". Rispondi esclusivamente in italiano seguendo lo schema JSON richiesto.`
-                : `Identifica questo insetto (o artropode) nella foto. Rispondi esclusivamente in italiano seguendo lo schema JSON richiesto.`;
+                ? `Identifica questo insetto (o artropode) nella foto. Dettagli aggiuntivi forniti dall'utente: "${notes}".${locHint} Indica chiaramente anche dove si trova maggiormente nel mondo. Rispondi esclusivamente in italiano seguendo lo schema JSON richiesto.`
+                : `Identifica questo insetto (o artropode) nella foto.${locHint} Indica chiaramente anche dove si trova maggiormente nel mondo. Rispondi esclusivamente in italiano seguendo lo schema JSON richiesto.`;
 
             const payload = {
                 systemInstruction: {
                     parts: [{
-                        text: "Sei un entomologo esperto specializzato nella fauna italiana ed europea. Analizza l'immagine fornita. Se nell'immagine NON è presente un insetto, un ragno o un altro artropode riconoscibile, imposta 'is_insetto' su false e spiega gentilmente in 'messaggio_errore'. Se è presente, imposta 'is_insetto' su true e compila tutti i campi in modo accurato, chiaro e divulgativo in lingua italiana. Per 'livello_sicurezza' usa rigorosamente uno tra: 'innocuo', 'attenzione', 'pericoloso'. Se è urticante, velenoso o punge (es. processionaria, vespe, calabroni, ragno violino, zecche), fornisci in 'avviso_sicurezza' istruzioni concrete su cosa evitare e cosa fare in caso di contatto o puntura (incluso rivolgersi al medico o al 112 in caso di reazione allergica)."
+                        text: "Sei un entomologo esperto specializzato nella fauna mondiale, italiana ed europea. Analizza l'immagine fornita. Se nell'immagine NON è presente un insetto, un ragno o un altro artropode riconoscibile, imposta 'is_insetto' su false e spiega gentilmente in 'messaggio_errore'. Se è presente, imposta 'is_insetto' su true e compila tutti i campi in modo accurato, chiaro e divulgativo in lingua italiana. In 'zone_principali' inserisci un array di 2-4 brevi nomi di continenti o regioni geografiche dove la specie è maggiormente presente (es. ['Europa meridionale', 'Bacino del Mediterraneo', 'Nord Africa']). In 'distribuzione_mondo' spiega chiaramente dove si trova maggiormente nel mondo (paesi, continenti, fasce climatiche ed eventuale diffusione come specie invasiva). Per 'livello_sicurezza' usa rigorosamente uno tra: 'innocuo', 'attenzione', 'pericoloso'. Se è urticante, velenoso o punge (es. processionaria, vespe, calabroni, ragno violino, zecche), fornisci in 'avviso_sicurezza' istruzioni concrete su cosa evitare e cosa fare in caso di contatto o puntura (incluso rivolgersi al medico o al 112 in caso di reazione allergica)."
                     }]
                 },
                 contents: [
@@ -1072,6 +1218,11 @@
                                 enum: ["innocuo", "attenzione", "pericoloso"]
                             },
                             avviso_sicurezza: { type: "STRING" },
+                            zone_principali: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            distribuzione_mondo: { type: "STRING" },
                             habitat: { type: "STRING" },
                             abitudini: { type: "STRING" },
                             dieta: { type: "STRING" },
@@ -1081,6 +1232,7 @@
                         required: [
                             "is_insetto", "nome_comune", "nome_scientifico", "ordine_famiglia",
                             "confidenza", "livello_sicurezza", "avviso_sicurezza",
+                            "zone_principali", "distribuzione_mondo",
                             "habitat", "abitudini", "dieta", "ruolo_ecologico", "curiosita"
                         ]
                     }
@@ -1116,6 +1268,7 @@
                         day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                     }),
                     thumbnail: currentThumbnailDataUrl,
+                    location: currentLocation ? { ...currentLocation } : null,
                     ...data
                 };
 
@@ -1168,12 +1321,36 @@
             resNomeComune.textContent = data.nome_comune || 'Sconosciuto';
             resNomeScientifico.textContent = data.nome_scientifico || '';
             resOrdineFamiglia.textContent = data.ordine_famiglia || 'N/D';
+            resDistribuzioneMondo.textContent = data.distribuzione_mondo || 'Informazione sulla diffusione globale non disponibile.';
             resHabitat.textContent = data.habitat || 'N/D';
             resAbitudini.textContent = data.abitudini || 'N/D';
             resDieta.textContent = data.dieta || 'N/D';
             resRuoloEcologico.textContent = data.ruolo_ecologico || 'N/D';
             resAvvisoSicurezza.textContent = data.avviso_sicurezza || 'Nessuna precauzione particolare segnalata.';
             resCuriosita.textContent = data.curiosita || 'N/D';
+
+            // Badge delle zone geografiche principali
+            resZoneTags.innerHTML = '';
+            if (Array.isArray(data.zone_principali) && data.zone_principali.length > 0) {
+                data.zone_principali.forEach((zone) => {
+                    const tag = document.createElement('span');
+                    tag.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-bosco-200 text-bosco-800 text-xs font-bold shadow-xs';
+                    tag.textContent = zone;
+                    resZoneTags.appendChild(tag);
+                });
+                resZoneTags.classList.remove('hidden');
+            } else {
+                resZoneTags.classList.add('hidden');
+            }
+
+            // Mostra posizione salvata se presente
+            if (data.location && typeof data.location.lat === 'number' && typeof data.location.lng === 'number') {
+                resLocationLabel.textContent = data.location.label || `${data.location.lat}, ${data.location.lng}`;
+                resLocationLink.href = `https://www.google.com/maps?q=${data.location.lat},${data.location.lng}`;
+                resLocationRow.classList.remove('hidden');
+            } else {
+                resLocationRow.classList.add('hidden');
+            }
 
             // Applica stile dinamico al badge sicurezza e al banner di allerta ad alto contrasto
             const level = data.livello_sicurezza || 'innocuo';
@@ -1280,6 +1457,11 @@
 
                 const nome = item.nome_comune || 'Sconosciuto';
                 const scientifico = item.nome_scientifico || '';
+                const zoneLabel = Array.isArray(item.zone_principali) && item.zone_principali.length > 0
+                    ? `<p class="text-[11px] font-medium text-bosco-700 truncate mt-0.5">🌍 ${item.zone_principali.slice(0, 2).join(', ')}</p>`
+                    : (item.location && item.location.label
+                        ? `<p class="text-[11px] font-medium text-bosco-700 truncate mt-0.5">📍 ${item.location.label}</p>`
+                        : '');
 
                 const card = document.createElement('div');
                 card.className = 'bg-white rounded-2xl border border-salvia-200 p-3 flex items-center gap-3 shadow-sm hover:border-bosco-300 transition-all';
@@ -1302,7 +1484,8 @@
                                 ${safetyPill}
                             </div>
                             <p class="text-xs italic text-salvia-600 truncate">${scientifico}</p>
-                            <p class="text-[11px] font-medium text-salvia-400 mt-1">${item.date || ''}</p>
+                            ${zoneLabel}
+                            <p class="text-[11px] font-medium text-salvia-400 mt-0.5">${item.date || ''}</p>
                         </div>
                     </div>
                     <button type="button" data-delete-id="${item.id}" class="p-2 rounded-xl text-salvia-400 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0" aria-label="Elimina voce">
@@ -1365,6 +1548,7 @@
         }
         initInstallPrompt();
         updateApiKeyUI();
+        updateLocationUI();
         updateHistoryBadge();
     </script>
 </body>
